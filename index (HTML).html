@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Boleiros — Futebol real</title>
+  <meta name="description" content="Boleiros: notícias, tabela REAL do Brasileirão, escalações e torneios." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-neutral-50 text-neutral-900">
+  <nav class="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-white/70 bg-white/90 border-b border-neutral-200">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#home" class="text-xl font-extrabold tracking-tight">Boleiros</a>
+      <div class="hidden md:flex gap-6 text-sm font-medium text-neutral-700">
+        <a class="hover:text-neutral-900" href="#tabela">Tabela</a>
+        <a class="hover:text-neutral-900" href="#escalacoes">Escalações</a>
+        <a class="hover:text-neutral-900" href="#torneios">Torneios</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home" class="container mx-auto px-4 py-6">
+    <div class="relative isolate overflow-hidden rounded-3xl bg-neutral-900">
+      <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=1920&auto=format&fit=crop" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-70" alt="Estádio"/>
+      <div class="p-8 sm:p-14 lg:p-20 text-white">
+        <h1 class="text-4xl sm:text-5xl font-extrabold">Boleiros</h1>
+        <p class="mt-3 max-w-2xl text-neutral-200">Tabela REAL (ESPN, 03/11/2025), escalações do próximo jogo e torneios com fontes.</p>
+      </div>
+    </div>
+  </header>
+
+  <section id="tabela" class="container mx-auto px-4 py-8">
+    <h2 class="mb-2 text-2xl font-bold">Tabela — Brasileirão Série A 2025</h2>
+    <p class="mb-4 text-sm text-neutral-600">Fonte: ESPN (classificação e números). Atualizado em 03/11/2025.</p>
+    <div class="overflow-auto rounded-2xl border border-neutral-200 bg-white shadow-soft">
+      <table class="min-w-[760px] w-full">
+        <thead class="bg-neutral-50 text-left text-xs uppercase text-neutral-500">
+          <tr>
+            <th class="w-10 py-3 pr-2 text-right">#</th>
+            <th class="py-3">Time</th>
+            <th class="w-14 py-3 text-center">J</th>
+            <th class="w-14 py-3 text-center">V</th>
+            <th class="w-14 py-3 text-center">E</th>
+            <th class="w-14 py-3 text-center">D</th>
+            <th class="w-14 py-3 text-center">GP</th>
+            <th class="w-14 py-3 text-center">GC</th>
+            <th class="w-14 py-3 text-center">SG</th>
+            <th class="w-16 py-3 text-center">Pts</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody" class="text-sm"></tbody>
+      </table>
+    </div>
+    <p class="mt-2 text-xs text-neutral-500">Referência: ESPN — Classificação 2025-26 (BRA Série A).</p>
+  </section>
+
+  <section id="escalacoes" class="container mx-auto px-4 py-8">
+    <h2 class="mb-2 text-2xl font-bold">Escalações (próximo jogo)</h2>
+    <p class="mb-6 text-sm text-neutral-600">São Paulo (mandante) x Flamengo (visitante) — 05/11/2025, 21:30, Vila Belmiro. Fontes: 365Scores, ge, ESPN.</p>
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <div class="relative overflow-hidden rounded-2xl border border-neutral-200 bg-green-600/90 shadow-soft">
+        <img src="https://images.unsplash.com/photo-1506443432602-ac2fcd6f54e0?q=80&w=1600&auto=format&fit=crop" alt="Campo" class="absolute inset-0 h-full w-full object-cover opacity-40"/>
+        <div class="relative p-4 text-white">
+          <h4 class="mb-2 text-base font-semibold">Informações</h4>
+          <ul class="space-y-1 text-sm text-white/90">
+            <li><strong>Estádio:</strong> Vila Belmiro (Santos-SP)</li>
+            <li><strong>Data/Hora:</strong> 05/11/2025 – 21:30</li>
+            <li><strong>Mandante:</strong> São Paulo</li>
+            <li><strong>Visitante:</strong> Flamengo</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-neutral-200 bg-white p-4 shadow-soft">
+        <h4 class="mb-2 text-base font-semibold">Mandante — São Paulo (provável)</h4>
+        <div id="mandante" class="grid grid-cols-2 gap-x-3 gap-y-1 text-sm"></div>
+      </div>
+      <div class="rounded-2xl border border-neutral-200 bg-white p-4 shadow-soft">
+        <h4 class="mb-2 text-base font-semibold">Visitante — Flamengo (provável)</h4>
+        <div id="visitante" class="grid grid-cols-2 gap-x-3 gap-y-1 text-sm"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="torneios" class="container mx-auto px-4 py-8">
+    <h2 class="mb-2 text-2xl font-bold">Torneios (reais)</h2>
+    <p class="mb-6 text-sm text-neutral-600">Enquanto você me diz sua cidade para eu colocar torneios <em>locais</em>, listei competições reais atuais/recentes.</p>
+    <div id="torneiosGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </section>
+
+  <footer class="mt-10 border-t border-neutral-200 bg-white/70">
+    <div class="container mx-auto flex flex-col items-center justify-between gap-3 px-4 py-6 sm:flex-row">
+      <p class="text-sm text-neutral-600">© <span id="year"></span> Boleiros — Feito com ⚽</p>
+      <p class="text-xs text-neutral-500">Fontes: ESPN, ge.globo, 365Scores. Imagens reais (Unsplash).</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
